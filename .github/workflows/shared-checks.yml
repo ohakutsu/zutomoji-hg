@@ -1,0 +1,20 @@
+name: Shared checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  shared-checks:
+    uses: ohakutsu/shared-checks/.github/workflows/reusable-shared-checks.yml@67c9686f6c666339e4c6fbd9a44750894407250cb50e15cb511441ae5875a21d # main
